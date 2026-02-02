@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  sql:
+    init:
+      mode: always
+  data:
+    redis:
+      # https://console.aiven.io/
+      url: rediss://
+
+jwt:
+  secret: # openssl rand -hex 64
+  access-token-validity-in-seconds: 60 # 1 minutes
+  refresh-token-validity-in-seconds: 604800 # 7 days
+  header: Authorization
+  cookie:
+    access-token-name: accessToken
+    refresh-token-name: refreshToken
